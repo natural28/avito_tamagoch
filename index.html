@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Тамагочи Нахал — Кот-Авитолог</title>
+  <meta name="description" content="Интерактивный ретро-тамагочи с наглым котом-авитологом: торгуйся за корм, спасай свой диван от продажи и зарабатывай 5 звёзд!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-avito">
+  <!-- Fake Avito Push Notification Container (Fourth-Wall Break!) -->
+  <div id="avito-toast-container" class="avito-toast-container" aria-live="polite"></div>
+
+  <main class="stage">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="avito-dots" aria-hidden="true">
+          <i class="dot dot-green"></i>
+          <i class="dot dot-blue"></i>
+          <i class="dot dot-coral"></i>
+          <i class="dot dot-purple"></i>
+        </span>
+        <span class="brand-title">ТАМАГОЧИ НАХАЛ</span>
+        <span class="brand-sub">кот-авитолог</span>
+      </div>
+
+      <div class="top-controls">
+        <div class="skin-picker" title="Цвет корпуса">
+          <button class="skin-dot active" data-theme="theme-avito" aria-label="Авито-классик" style="--c1:#f5f7fa;--c2:#00aaff;"></button>
+          <button class="skin-dot" data-theme="theme-lime" aria-label="Кибер-лайм" style="--c1:#c9f649;--c2:#22c55e;"></button>
+          <button class="skin-dot" data-theme="theme-purple" aria-label="Y2K Неон" style="--c1:#b983ff;--c2:#ff5da2;"></button>
+          <button class="skin-dot" data-theme="theme-coral" aria-label="Ретро Коралл" style="--c1:#ff7b7b;--c2:#ffb347;"></button>
+        </div>
+        <button id="btn-sound" class="icon-btn" title="Звук (вкл/выкл)" aria-label="Звук">🔊</button>
+        <button id="btn-backlight" class="icon-btn" title="Подсветка экрана" aria-label="Подсветка">💡</button>
+        <button id="btn-reset" class="icon-btn" title="Начать заново" aria-label="Сброс">↻</button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Area -->
+    <div class="play-area">
+      <!-- Live Cheeky Speech Bubble -->
+      <div id="speech-bubble" class="speech-bubble">
+        <div class="speech-header">
+          <span class="speech-sender">😼 Барсик (Перекуп)</span>
+          <span id="speech-mood" class="speech-mood">наглый</span>
+        </div>
+        <p id="speech-text" class="speech-text">О, кожаный проснулся! Где мой лосось? Брат, уступи по-братски, самовывоз прямо сейчас.</p>
+      </div>
+
+      <!-- The Tamagotchi Keychain Device -->
+      <div id="device-wrapper" class="device-wrapper">
+        <!-- Metallic Keychain Ring -->
+        <div class="keychain" aria-hidden="true">
+          <div class="keychain-ring"></div>
+          <div class="keychain-chain">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="keychain-loop"></div>
+        </div>
+
+        <!-- Egg Shell -->
+        <div id="tama-shell" class="tama-shell">
+          <!-- Fourth-Wall Breaking Cat Paw (reaches OUT of the screen!) -->
+          <div id="breakout-paw" class="breakout-paw" aria-hidden="true">
+            <svg viewBox="0 0 64 96" class="paw-svg">
+              <!-- Pixel art cat paw reaching out -->
+              <rect x="16" y="0" width="32" height="60" fill="#ff9f43"/>
+              <rect x="12" y="20" width="40" height="44" fill="#ff9f43"/>
+              <rect x="20" y="0" width="8" height="24" fill="#e67e22"/>
+              <rect x="36" y="8" width="8" height="20" fill="#e67e22"/>
+              <!-- White paw tip -->
+              <rect x="12" y="56" width="40" height="28" fill="#fff5eb"/>
+              <rect x="16" y="80" width="32" height="10" fill="#fff5eb"/>
+              <!-- Pink toe beans -->
+              <rect x="16" y="66" width="8" height="8" fill="#ff7675"/>
+              <rect x="28" y="62" width="8" height="8" fill="#ff7675"/>
+              <rect x="40" y="66" width="8" height="8" fill="#ff7675"/>
+              <rect x="24" y="74" width="16" height="10" fill="#ff7675"/>
+              <!-- Claws -->
+              <rect x="16" y="88" width="4" height="8" fill="#ffffff"/>
+              <rect x="30" y="90" width="4" height="6" fill="#ffffff"/>
+              <rect x="44" y="88" width="4" height="8" fill="#ffffff"/>
+              <!-- Outline accents -->
+              <rect x="12" y="20" width="4" height="64" fill="#2d3436"/>
+              <rect x="48" y="20" width="4" height="64" fill="#2d3436"/>
+            </svg>
+          </div>
+
+          <div class="shell-specular" aria-hidden="true"></div>
+
+          <!-- Shell Top Logo -->
+          <div class="shell-logo">
+            <span class="shell-logo-text">НАХАЛ-GOTCHI</span>
+            <span class="shell-led" id="shell-led" title="Индикатор наглости"></span>
+          </div>
+
+          <!-- Bezel & LCD Screen -->
+          <div class="screen-bezel">
+            <div id="lcd-screen" class="lcd-screen">
+              <!-- Top Action Icons Row (Clickable + Selectable with A/B/C) -->
+              <div class="lcd-bar lcd-top-bar" role="toolbar" aria-label="Действия">
+                <button class="lcd-icon active" data-action="0" title="Покормить">
+                  <span class="ico">🍗</span>
+                  <span class="lbl">КОРМ</span>
+                </button>
+                <button class="lcd-icon" data-action="1" title="Торговаться (мини-игра)">
+                  <span class="ico">🤝</span>
+                  <span class="lbl">ТОРГ</span>
+                </button>
+                <button class="lcd-icon" data-action="2" title="Магазин понтов">
+                  <span class="ico">🛋️</span>
+                  <span class="lbl">ЛЮКС</span>
+                </button>
+                <button class="lcd-icon" data-action="3" title="Убрать / Погладить">
+                  <span class="ico">🧹</span>
+                  <span class="lbl">УХОД</span>
+                </button>
+                <button class="lcd-icon" data-action="4" title="Приструнить нахала">
+                  <span class="ico">📢</span>
+                  <span class="lbl">ОСАДИ</span>
+                </button>
+                <button class="lcd-icon" data-action="5" title="Чат и отзывы">
+                  <span class="ico">💬</span>
+                  <span class="lbl">ЧАТ</span>
+                </button>
+              </div>
+
+              <!-- Pixel Canvas -->
+              <div class="canvas-wrap">
+                <canvas id="game-canvas" width="160" height="108"></canvas>
+                <!-- Interactive Overlay Menus inside LCD (Food / Shop / Chat / Haggle) -->
+                <div id="lcd-overlay" class="lcd-overlay hidden"></div>
+              </div>
+
+              <!-- Bottom Status Bar inside LCD -->
+              <div class="lcd-bar lcd-bottom-bar">
+                <div class="lcd-stat" title="Сытость">
+                  <span>🍗</span>
+                  <div class="mini-bar"><i id="bar-hunger" style="width:70%"></i></div>
+                </div>
+                <div class="lcd-stat" title="Наглость">
+                  <span>😈</span>
+                  <div class="mini-bar danger"><i id="bar-audacity" style="width:60%"></i></div>
+                </div>
+                <div class="lcd-money" id="lcd-money" title="Твой баланс">1500₽</div>
+                <div class="lcd-rating" id="lcd-rating" title="Рейтинг на Авито">4.2★</div>
+              </div>
+
+              <!-- Pixel Grid Scanline Effect -->
+              <div class="lcd-grid" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Physical Rubber Buttons A / B / C -->
+          <div class="buttons-row" id="buttons-row">
+            <div class="btn-unit">
+              <button id="hw-btn-a" class="hw-btn" data-key="A" aria-label="Кнопка A — Выбор">
+                <span class="hw-btn-cap">◀</span>
+              </button>
+              <span class="hw-label" id="lbl-a">ВЫБОР</span>
+            </div>
+            <div class="btn-unit btn-unit-center">
+              <button id="hw-btn-b" class="hw-btn hw-btn-main" data-key="B" aria-label="Кнопка B — ОК">
+                <span class="hw-btn-cap">●</span>
+              </button>
+              <span class="hw-label" id="lbl-b">ОК</span>
+            </div>
+            <div class="btn-unit">
+              <button id="hw-btn-c" class="hw-btn" data-key="C" aria-label="Кнопка C — Отмена">
+                <span class="hw-btn-cap">✖</span>
+              </button>
+              <span class="hw-label" id="lbl-c">ОТМЕНА</span>
+            </div>
+          </div>
+
+          <!-- Speaker Grille -->
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right / Bottom Info Panel: Achievements & Quick Guide -->
+      <aside class="side-panel">
+        <section class="panel-card">
+          <div class="panel-title">
+            <span>🏆 Ачивки Нахала</span>
+            <span id="ach-count" class="ach-count">0/6</span>
+          </div>
+          <div id="achievements-grid" class="achievements-grid"></div>
+        </section>
+
+        <section class="panel-card panel-tips">
+          <div class="panel-title">🎮 Как выжить с котом</div>
+          <ul class="tips-list">
+            <li>Жми кнопки <strong>◀ ● ✖</strong> (или кликай прямо по иконкам на экране / клавиши <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>).</li>
+            <li>В <strong>ТОРГЕ</strong> лови зелёную зону, чтобы заработать ₽ и не дать себя развести.</li>
+            <li>Если <strong>😈 Наглость</strong> зашкалит — кот начнёт продавать твои вещи на Авито и вылезать из экрана!</li>
+            <li>Купи <strong>Золотой лоток</strong>, чтобы пройти игру и получить 5.0 ★.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="dialogues.js"></script>
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
